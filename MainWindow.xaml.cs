@@ -7,6 +7,8 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
 using Forms = System.Windows.Forms;
+using Button = System.Windows.Controls.Button;
+using MessageBox = System.Windows.MessageBox;
 
 namespace TapDeck;
 
@@ -173,7 +175,7 @@ public partial class MainWindow : Window
         {
             using var key = Registry.CurrentUser.OpenSubKey(RunKey, true) ?? Registry.CurrentUser.CreateSubKey(RunKey);
             if (StartupCheck.IsChecked == true)
-                key.SetValue(AppName, $"\"{Environment.ProcessPath ?? Process.GetCurrentProcess().MainModule?.FileName}\"");
+                key.SetValue(AppName, $"\\"{Environment.ProcessPath ?? Process.GetCurrentProcess().MainModule?.FileName}\\"");
             else key.DeleteValue(AppName, false);
         }
         catch (Exception ex)
